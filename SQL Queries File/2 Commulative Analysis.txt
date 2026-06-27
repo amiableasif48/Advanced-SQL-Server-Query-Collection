@@ -1,0 +1,53 @@
+Aggregate the data progressively on time 
+
+--Calculate the total sales per month
+-- and the running total of sales over time
+
+
+1) select month,
+       sales,
+	   sum(sales) over (order by month) as RunningTotals
+	   from (
+				select
+				DATETRUNC(month, f.OrderDate) as Month, 
+				sum(f.SalesAmount) as sales
+				from FactInternetSales f
+				where f.OrderDate is not null
+				group by DATETRUNC(month, f.OrderDate)  
+				  ) t
+  order by month
+
+
+
+  
+2) select month,
+       sales,
+	   sum(sales) over (partition by month order by month) as RunningTotals
+	   from (
+				select
+				DATETRUNC(month, f.OrderDate) as Month, 
+				sum(f.SalesAmount) as sales
+				from FactInternetSales f
+				where f.OrderDate is not null
+				group by DATETRUNC(month, f.OrderDate)  
+				  ) t
+  order by month
+
+
+difference between query 1 and 2 and observe the result
+
+
+3) select month,
+       sales,
+	   sum(sales) over (partition by month order by month) as RunningTotals,
+	   avg(Average) over (partition by month order by month) as RunningAverage
+	   from (
+				select
+				DATETRUNC(month, f.OrderDate) as Month, 
+				sum(f.SalesAmount) as sales,
+				avg(f.SalesAmount) as Average
+				from FactInternetSales f
+				where f.OrderDate is not null
+				group by DATETRUNC(month, f.OrderDate)  
+				  ) t
+  order by month

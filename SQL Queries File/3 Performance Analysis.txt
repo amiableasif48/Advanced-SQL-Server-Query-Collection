@@ -1,0 +1,60 @@
+Performance Analysis : 
+
+Comparing the Current value to the Target value to find the success and failure
+---------------------------------------------------------------------------------
+
+Q: Analyze the yearly performance of produicts by comparing their sales to both the average sales performance of the product and the previous years sales
+
+
+with current_Sales as 
+(
+select 	
+	year(f.OrderDate) as Year,
+	p.EnglishProductName as ProductName,
+	sum(f.SalesAmount) as SalesAmount	
+from FactInternetSales f, DimProduct p
+where f.ProductKey=p.ProductKey
+group by p.EnglishProductName,year(f.OrderDate) 
+) 
+select	ProductName,
+		Year,
+		SalesAmount,
+		AVG(SalesAmount) over(partition by ProductName ) as AverageSales,
+		SalesAmount-AVG(SalesAmount) over(partition by ProductName ) as Difference,
+		case    
+		when SalesAmount-AVG(SalesAmount) over(partition by ProductName )> 0 then 'Above Average'
+				when SalesAmount-AVG(SalesAmount) over(partition by ProductName )< 0 then 'Below Average'
+				else 'Equal'
+		end  as AverageChange
+from current_Sales
+order by ProductName,year
+
+------------------------------
+
+Sales with previous Year Sales
+
+
+
+with current_Sales as 
+(
+select 	
+	year(f.OrderDate) as Year,
+	p.EnglishProductName as ProductName,
+	sum(f.SalesAmount) as SalesAmount	
+from FactInternetSales f, DimProduct p
+where f.ProductKey=p.ProductKey
+group by p.EnglishProductName,year(f.OrderDate) 
+) 
+select	ProductName,
+		Year,
+		SalesAmount,
+		AVG(SalesAmount) over(partition by ProductName ) as AverageSales,
+		SalesAmount-AVG(SalesAmount) over(partition by ProductName ) as Difference,
+		case    
+		when SalesAmount-AVG(SalesAmount) over(partition by ProductName )> 0 then 'Above Average'
+				when SalesAmount-AVG(SalesAmount) over(partition by ProductName )< 0 then 'Below Average'
+				else 'Equal'
+		end  as AverageChange,
+		Lag(SalesAmount) over (partition by ProductName order by ProductName) as PreviousYearSales
+from current_Sales
+order by ProductName,year

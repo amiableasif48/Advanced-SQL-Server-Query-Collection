@@ -1,0 +1,18 @@
+
+--Change Over time 
+
+select  Month(f.OrderDate) as Month , 
+		sum(f.SalesAmount)  as sales ,
+		count(distinct(f.CustomerKey)) as NumberOfCustomers,
+		count(f.OrderQuantity) as QuantityOrdered
+from FactInternetSales f
+group by Month(f.orderdate)
+order by Month(f.OrderDate)
+
+select  year(f.OrderDate) as year , 
+		sum(f.SalesAmount)  as sales ,
+		count(distinct(f.CustomerKey)) as NumberOfCustomers,
+		count(f.OrderQuantity) as QuantityOrdered
+from FactInternetSales f
+group by year(f.orderdate)
+order by year(f.OrderDate)

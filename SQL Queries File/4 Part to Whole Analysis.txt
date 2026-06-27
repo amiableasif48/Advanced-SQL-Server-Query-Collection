@@ -1,0 +1,63 @@
+
+--Part to Whole Analysis--Proportional Analysis
+
+SELECT
+    pc.ProductCategoryKey,
+    pc.EnglishProductCategoryName AS ProductCategory,
+    SUM(fis.SalesAmount) AS TotalSalesAmount
+FROM FactInternetSales fis
+JOIN DimProduct p
+    ON fis.ProductKey = p.ProductKey
+JOIN DimProductSubcategory ps
+    ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey
+JOIN DimProductCategory pc
+    ON ps.ProductCategoryKey = pc.ProductCategoryKey
+GROUP BY
+    pc.ProductCategoryKey,
+    pc.EnglishProductCategoryName
+ORDER BY
+    TotalSalesAmount DESC;
+
+	------------------------------
+
+
+select 
+		c.EnglishProductCategoryName,
+		sum(f.SalesAmount) as CatSales,
+		SUM(SUM(f.SalesAmount)) OVER () AS TotalSales,
+		SUM(f.SalesAmount) * 100.0 /
+        SUM(SUM(f.SalesAmount)) OVER () AS SalesPercentage
+		
+from DimProduct p, FactInternetSales f, DimProductCategory c,DimProductsubCategory s
+where p.ProductKey=f.ProductKey
+and p.ProductSubcategoryKey=s.ProductSubcategoryKey
+and c.ProductCategoryKey=s.ProductCategoryKey
+and p.ProductSubcategoryKey is not null
+group by c.EnglishProductCategoryName
+
+----------------------------------------------
+
+with Category_Sales as 
+			(	
+SELECT
+    pc.ProductCategoryKey,
+    pc.EnglishProductCategoryName AS ProductCategory,
+    SUM(fis.SalesAmount) AS CatSalesAmount
+FROM FactInternetSales fis
+JOIN DimProduct p
+    ON fis.ProductKey = p.ProductKey
+JOIN DimProductSubcategory ps
+    ON p.ProductSubcategoryKey = ps.ProductSubcategoryKey
+JOIN DimProductCategory pc
+    ON ps.ProductCategoryKey = pc.ProductCategoryKey
+GROUP BY
+    pc.ProductCategoryKey,
+    pc.EnglishProductCategoryName)		
+
+		select ProductCategoryKey,
+			ProductCategory,
+			CatSalesAmount,
+			sum(CatSalesAmount) over() Total_Sales ,
+			((CatSalesAmount / sum(CatSalesAmount) over()) * 100) as PercentageSales
+			from Category_Sales 
+			
