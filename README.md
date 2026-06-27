@@ -54,11 +54,9 @@ The queries cover real-world analytical scenarios, including window functions, C
 
 ### Advanced SQL Concepts
 
-* CASE Expressions
-* Pivoting & Unpivoting
+* CASE Expressions  
 * Correlated Subqueries
-* EXISTS / NOT EXISTS
-* Derived Tables
+* EXISTS / NOT EXISTS  
 * Views
 * Joins
 * GROUP BY & HAVING
@@ -70,17 +68,11 @@ The queries cover real-world analytical scenarios, including window functions, C
 ```text
 Advanced-SQL-Server-Queries/
 │
-├── 01_Window_Functions.sql
-├── 02_CTEs.sql
-├── 03_Ranking_Functions.sql
-├── 04_Running_Totals.sql
-├── 05_LAG_LEAD.sql
-├── 06_Pivot_Unpivot.sql
-├── 07_Case_Statements.sql
-├── 08_Subqueries.sql
-├── 09_Analytical_Queries.sql
-├── 10_Interview_Questions.sql
-│
+├── 01_Change Over Time Queries.sql
+├── 02_Commulative Analysis.sql
+├── 03_Performance Analysis.sql
+├── 04_Part to Whole Number analysis.sql
+├── 05_Data Segmentation.sql
 └── README.md
 ```
 
